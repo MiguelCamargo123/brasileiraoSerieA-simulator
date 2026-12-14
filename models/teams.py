@@ -65,11 +65,6 @@ class Campeonato:
             print('Ja tem 20 times na Serie A')
 
     def times_no_campeonato(self) -> None:
+        self._carregar_json()
         for times in self.times:
             print(times)
-
-
-campeonato = Campeonato()
-
-campeonato.criador_times('Corinthians', 85, 84)
-campeonato.times_no_campeonato()
