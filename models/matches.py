@@ -1,12 +1,13 @@
 import json
+import random
 from teams import Time
 
 
 class Partida:
     def __init__(
         self,
-        time_mandante: str,
-        time_visitante: str,
+        time_mandante: Time,
+        time_visitante: Time,
         rodada: int,
         gols_mandante: int,
         gols_visitante: int,
@@ -44,4 +45,10 @@ class gerenciadorPartida:
 
     def criar_partida(self, partida: Partida):
         self._carregar_times()
-        lista_confrontos: list[Time] = random.sample(self.times, len(self.times))
+        lista_times_conf: list[Time] = random.sample(self.times, len(self.times))
+        lista_confronto: list[tuple[Time, Time]] = []
+
+        for i in range(0, len(lista_times_conf), 2):
+            confronto = (lista_times_conf[i], lista_times_conf[i + 1])
+
+            lista_confronto.append(confronto)
