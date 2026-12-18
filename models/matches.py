@@ -26,6 +26,7 @@ class Partida:
 class gerenciadorPartida:
     def __init__(self) -> None:
         self.times: list[Time] = []
+        self.lista_confronto: list[tuple[Time, Time]] = []
 
     def _carregar_times(self):
         try:
@@ -43,12 +44,24 @@ class gerenciadorPartida:
         except FileNotFoundError:
             self.times = []
 
-    def criar_partida(self, partida: Partida):
+    def criar_rodada(self):
         self._carregar_times()
         lista_times_conf: list[Time] = random.sample(self.times, len(self.times))
-        lista_confronto: list[tuple[Time, Time]] = []
 
         for i in range(0, len(lista_times_conf), 2):
             confronto = (lista_times_conf[i], lista_times_conf[i + 1])
 
-            lista_confronto.append(confronto)
+            self.lista_confronto.append(confronto)
+
+    def simular_rodada(self):
+        for confronto in self.lista_confronto:
+            time1 = confronto[0]
+            time2 = confronto[1]
+
+            ataque1 = time1.qualidade_ataque
+            ataque2 = time2.qualidade_ataque
+
+            defesa1 = time1.qualidade_defesa
+            defesa2 = time2.qualidade_defesa
+
+            if ataque1
